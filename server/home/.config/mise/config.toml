@@ -24,6 +24,7 @@ peco = "0.6.0"
 starship = "1.27.0"
 herdr = "0.9.5"
 codex = "0.163.0" # AI コーディングエージェント(個人用・aqua で公式バイナリ)
+gemini = "0.70.0"
 github-cli = "2.103.3" # GitHub CLI（実行ファイル: gh）
 awscli = { version = "2.39.3", symlink_bins = "true" } # AWS CLI v2(aqua で公式配布物)。AWS 環境の構築・管理用
 ecspresso = "2.8.7" # Amazon ECS デプロイツール

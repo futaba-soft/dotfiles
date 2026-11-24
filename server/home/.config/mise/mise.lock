@@ -194,6 +194,13 @@ url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-591.0.0
 [tools.gcloud."platforms.windows-x64"]
 url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-591.0.0-windows-x86_64.zip"
 
+[[tools.gemini]]
+version = "0.70.0"
+backend = "npm:@google/gemini-cli"
+
+[tools.gemini.options]
+allow_builds = '["@github/keytar", "node-pty"]'
+
 [[tools.ghq]]
 version = "1.11.2"
 backend = "aqua:x-motemen/ghq"

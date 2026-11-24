@@ -164,6 +164,26 @@ devcontainer を前提にした Linux server 用の構成。設計:
   host の go/rust/Souther と Souther 用 JDK 25 は個人 host 開発用(プロジェクトの言語は devcontainer 側)。
 - **Docker は rootful + docker group**。docker group は実質 root 権限であることに留意。
 
+## Cosense CLI
+
+[cosense-cli](https://github.com/helpfeel/cosense-cli) は、server の
+`server/home/.config/mise/config.toml` と `mise.lock` でバージョンを固定する。
+付属の `cosense` skill は `skills.toml` で宣言し、`lib/link-skills.py` で
+Codex と個人 Claude に配布する。`./setup.sh` で両方が導入される。
+
+既存の server 環境に反映する場合:
+
+```sh
+mise install -C "$HOME" npm:@helpfeel/cosense-cli
+python3 lib/link-skills.py
+cosense --help
+```
+
+初回の認証は、ターミナルで `cosense login https://scrapbox.io` を実行し、案内に従って
+トークンを入力する（別のサーバーなら URL を置き換える）。認証情報は
+`~/.cosense/settings.json` に保存され、dotfiles には置かない。
+他のマシンで使う場合は、Node 24 以上と CLI をそのマシンのツール管理設定に追加する。
+
 ## omarchy プロファイル
 
 Omarchy は「ドライバ等が整った Arch」として使い、見た目と操作は持ち込まない構成。

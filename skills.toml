@@ -60,9 +60,13 @@ source = "mizchi/explainer/skills/explainer-book"
 [skills.first-reader]
 source = "mizchi/explainer/skills/first-reader"
 
+# Cosense CLI を使ってページを読み・調べ・編集する。
+[skills.cosense]
+source = "helpfeel/cosense-cli/skills/cosense"
+
 # 両エージェントで使う: multiplexer 操作(herdr)、セッション間ハンドオフ
 # (conversation-context)、汎用のコード簡素化(unconventional-simplification)、
-# 日本語の推敲(yomiyasu)、人間向けの解説資料(explainer 系)。
+# 日本語の推敲(yomiyasu)、人間向けの解説資料(explainer 系)、Cosense 操作。
 [all]
 skills = [
   "herdr",
@@ -76,6 +80,7 @@ skills = [
   "explainer",
   "explainer-book",
   "first-reader",
+  "cosense",
 ]
 
 # subagent-consultation は「Codex が別の Codex(subagent) に相談する」物なので

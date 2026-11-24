@@ -612,6 +612,10 @@ url = "https://nodejs.org/dist/v26.13.0/node-v26.13.0-win-x64.zip"
 version = "0.3.42"
 backend = "npm:@danielx/civet-language-server"
 
+[[tools."npm:@helpfeel/cosense-cli"]]
+version = "1.18.0"
+backend = "npm:@helpfeel/cosense-cli"
+
 [[tools."npm:@informalsystems/quint-language-server"]]
 version = "0.21.0"
 backend = "npm:@informalsystems/quint-language-server"

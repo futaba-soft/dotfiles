@@ -46,6 +46,8 @@ uv = "0.13.6"
 # Quint の language server(バイナリ名は quint-language-server)。nvim の LSP 用。
 # quint 本体(CLI)は各 repo の package.json が持ち、host には置かない。
 "npm:@informalsystems/quint-language-server" = "0.21.0"
+# Cosense の読み取り・検索・編集 CLI。skills.toml の cosense skill が使う（Node 24+）。
+"npm:@helpfeel/cosense-cli" = "1.18.0"
 # pre-commit の秘密検査に使う。8.30.1 で protect --staged が github-pat を検出することを実測確認済み
 gitleaks = "8.30.1"
 aws-vault = "7.17.5"

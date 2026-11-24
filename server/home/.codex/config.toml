@@ -1,5 +1,5 @@
-model = "gpt-6-astra"
-model_reasoning_effort = "high"
+model = "gpt-6.2-astra"
+model_reasoning_effort = "xhigh"
 
 # workspace 内は自動実行し、外側への操作は approval 対象にする。
 sandbox_mode = "workspace-write"
@@ -34,4 +34,10 @@ args = ["-c", 'exec "$HOME/.local/bin/legacy" mcp']
 LEGACY_API_URL = "https://legacy.home.synpuls.digital"
 
 [projects."/home/synpuls/workspace/github.com/synpuls/legacy"]
+trust_level = "trusted"
+
+[projects."/home/synpuls/workspace/github.com/synpuls/dotfiles"]
+trust_level = "trusted"
+
+[projects."/home/synpuls/workspace/github.com/synpuls/day-in-day-out"]
 trust_level = "trusted"

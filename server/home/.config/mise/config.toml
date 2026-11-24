@@ -43,6 +43,9 @@ uv = "0.13.6"
 # コンパイラ(@danielx/civet)は host に置かない。README の「host の nvim は汎用編集のみ、
 # project の toolchain は devcontainer 側」方針に従い、host はエディタ体験の分だけ持つ。
 "npm:@danielx/civet-language-server" = "0.3.42"
+# Quint の language server(バイナリ名は quint-language-server)。nvim の LSP 用。
+# quint 本体(CLI)は各 repo の package.json が持ち、host には置かない。
+"npm:@informalsystems/quint-language-server" = "0.21.0"
 # pre-commit の秘密検査に使う。8.30.1 で protect --staged が github-pat を検出することを実測確認済み
 gitleaks = "8.30.1"
 aws-vault = "7.17.5"

@@ -10,6 +10,7 @@ go = "1.27.3"
 # claude/codex/pnpm は registry の公式バイナリ、残りは npm backend。
 claude = "2.1.316"
 codex = "0.166.0"
+agy = "1.5.14" # Google AI Pro 用の Antigravity CLI
 pnpm = "12.16.1"
 "npm:appium" = "3.9.0"
 "npm:ccusage" = "20.0.46"

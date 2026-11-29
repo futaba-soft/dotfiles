@@ -6,6 +6,9 @@
 node = "26.13.1"
 ruby = "4.0.10"
 go = "1.27.4"
+# Souther 用の JDK 25 と CLI（server と同じ版）。Unix 向け launcher + uber jar を選ぶよう asset を指定する。
+java = "temurin-25.0.5+8.0.LTS"
+"github:souther-lang/souther" = { version = "0.5.0", asset_pattern = "souther" }
 # Node の更新から独立させるため、従来の npm global CLI も mise tool として管理する。
 # claude/codex/pnpm は registry の公式バイナリ、残りは npm backend。
 claude = "2.1.330"

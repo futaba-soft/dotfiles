@@ -135,6 +135,55 @@ checksum_source = "mise-versions"
 url = "https://github.com/openai/codex/releases/download/rust-v0.171.0/codex-package-x86_64-pc-windows-msvc.tar.gz"
 url_api = "https://api.github.com/repos/openai/codex/releases/assets/769868206"
 
+[[tools."github:souther-lang/souther"]]
+version = "0.5.0"
+backend = "github:souther-lang/souther"
+
+[tools."github:souther-lang/souther".options]
+asset_pattern = "souther"
+
+[tools."github:souther-lang/souther"."platforms.linux-arm64"]
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
+provenance = "github-attestations"
+
+[tools."github:souther-lang/souther"."platforms.linux-arm64-musl"]
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
+provenance = "github-attestations"
+
+[tools."github:souther-lang/souther"."platforms.linux-x64"]
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
+provenance = "github-attestations"
+
+[tools."github:souther-lang/souther"."platforms.linux-x64-musl"]
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
+provenance = "github-attestations"
+
+[tools."github:souther-lang/souther"."platforms.macos-arm64"]
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
+provenance = "github-attestations"
+
+[tools."github:souther-lang/souther"."platforms.macos-x64"]
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
+provenance = "github-attestations"
+
+[tools."github:souther-lang/souther"."platforms.windows-x64"]
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
+provenance = "github-attestations"
+
 [[tools.go]]
 version = "1.27.4"
 backend = "core:go"
@@ -166,6 +215,38 @@ url = "https://dl.google.com/go/go1.27.4.darwin-amd64.tar.gz"
 [tools.go."platforms.windows-x64"]
 checksum = "sha256:178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1e7e"
 url = "https://dl.google.com/go/go1.27.4.windows-amd64.zip"
+
+[[tools.java]]
+version = "temurin-25.0.5+8.0.LTS"
+backend = "core:java"
+
+[tools.java."platforms.linux-arm64"]
+checksum = "sha256:bb5b2ded252f21c6090cf780b0a408ad0d83bbb557e702955643557f13231880"
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5_8.tar.gz"
+
+[tools.java."platforms.linux-arm64-musl"]
+checksum = "sha256:d02eadc0a0f93faba4be38c8657eb8eef842103a4c7c2400f5827dbd90fc21c9"
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_aarch64_alpine-linux_hotspot_25.0.5_8.tar.gz"
+
+[tools.java."platforms.linux-x64"]
+checksum = "sha256:68982529869257d0ee6b824ec5aa270ff8b118bb438670da0b97ebdab178d7fb"
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5_8.tar.gz"
+
+[tools.java."platforms.linux-x64-musl"]
+checksum = "sha256:efc86581260b73c340c313e7577c4c85d6a8a899edc3748d78bee5238fe44a4e"
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_x64_alpine-linux_hotspot_25.0.5_8.tar.gz"
+
+[tools.java."platforms.macos-arm64"]
+checksum = "sha256:36dc14d797aaff6d89aab302cd053fdba6207dfdcf772052fa7b023a94b0e857"
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5_8.tar.gz"
+
+[tools.java."platforms.macos-x64"]
+checksum = "sha256:32cd4d2151c91aa00d0fc911edfd05245ed40fa6b1aa894d5f35c928cd67a59d"
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_x64_mac_hotspot_25.0.5_8.tar.gz"
+
+[tools.java."platforms.windows-x64"]
+checksum = "sha256:636bdc13dc649ddc7d5921c5c7d23cca6e44fd19d662b45cc9c02135a6c96c42"
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5_8.zip"
 
 [[tools.node]]
 version = "26.13.1"
@@ -301,4 +382,3 @@ backend = "core:ruby"
 [tools.ruby."platforms.windows-x64"]
 checksum = "sha256:0d8f693bb4027378d2c92c285c0bb405f9825623bfbf2caad0d52acabbd4978c"
 url = "https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-4.0.10-1/rubyinstaller-4.0.10-1-x64.7z"
-

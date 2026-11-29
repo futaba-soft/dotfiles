@@ -15,7 +15,7 @@ Rust 導入と Command Line Tools を使う。Linux は Rust とビルドツー�
 既定の URL は SSH ホスト名 `github-futaba-soft` を使う。既存の SSH 設定と鍵で
 対象リポジトリを読めることが前提で、GitHub API の token は不要。
 
-固定コミットは `6927624d87a9a4686de4cab680310bebc2b8d11e`。
+固定コミットは `4809af447ba4d96a21142d4a6c60de272fb34e4b`。
 このコミットを含むソースは private リポジトリの main で管理する。
 新しい Mac は SSH 認証を準備したうえで、インストーラーから固定コミットを取得する。
 

@@ -65,7 +65,7 @@ binary.chmod(0o755)
         return (self.prefix / 'bin/legacy').resolve()
 
     def change_revision(self):
-        old = '6927624d87a9a4686de4cab680310bebc2b8d11e'
+        old = '4809af447ba4d96a21142d4a6c60de272fb34e4b'
         self.pin.write_text(self.pin.read_text().replace(old, 'a' * 40))
 
     def test_builds_locked_revision_outside_callers_directory(self):
@@ -74,7 +74,7 @@ binary.chmod(0o755)
         build = records[-1]
         args = build['args']
         self.assertEqual(args[:2], ['run', '1.99.1'])
-        self.assertEqual(args[args.index('--rev') + 1], '6927624d87a9a4686de4cab680310bebc2b8d11e')
+        self.assertEqual(args[args.index('--rev') + 1], '4809af447ba4d96a21142d4a6c60de272fb34e4b')
         self.assertEqual(args[args.index('--git') + 1], 'file:///reviewed-source')
         self.assertEqual(build['git_cli'], 'true')
         self.assertNotEqual(Path(build['cwd']), self.base)
@@ -117,7 +117,7 @@ binary.chmod(0o755)
         self.assertIn(['toolchain', 'install', '1.99.1', '--profile', 'minimal'], records)
 
     def test_invalid_pin_fails_before_fetch(self):
-        self.pin.write_text(self.pin.read_text().replace('6927624d87a9a4686de4cab680310bebc2b8d11e', 'main'))
+        self.pin.write_text(self.pin.read_text().replace('4809af447ba4d96a21142d4a6c60de272fb34e4b', 'main'))
         self.assertNotEqual(self.install().returncode, 0)
         self.assertFalse(self.log.exists())
 

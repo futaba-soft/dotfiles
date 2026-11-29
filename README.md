@@ -100,12 +100,11 @@ legacy --version
 
 ### ZMM（Rust / Souther）
 
-Mac の `brew bundle --global` は Rust、ffmpeg、Java（Souther のビルド用、25以上）、Maven を用意する。Java 17 / sbt は通常の ZMM 用依存から外した。すでに導入済みのパッケージや旧 Scala 配布物は削除しない。
+Mac の `brew bundle --global` は Rust、ffmpeg、Java（Souther のビルド用、25以上）を用意し、Souther 0.5.0 は mise が入れる。Java 17 / sbt は通常の ZMM 用依存から外した。すでに導入済みのパッケージや旧 Scala 配布物は削除しない。
 
 ```sh
 ghq get https://github.com/futaba-soft/zmm
-# 初回だけ、ZMM の docs/rust-migration.md に従って
-# Rust 1.95.0 と Souther native compiler（固定コミット）を準備する。
+# Souther の native backend は、ZMM の bin/build-model が初回に取得する。
 ./shared/installers/zmm.sh
 zmm --version
 ```

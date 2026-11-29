@@ -34,7 +34,7 @@ if [[ -z "${JAVA_HOME:-}" && "$(uname -s)" == Darwin ]] && command -v brew >/dev
   export JAVA_HOME="$java_prefix/libexec/openjdk.jdk/Contents/Home"
 fi
 if [[ -n "${JAVA_HOME:-}" ]]; then export PATH="$JAVA_HOME/bin:$PATH"; fi
-for tool in java mvn cargo; do
+for tool in java cargo souther; do
   command -v "$tool" >/dev/null || { echo "zmm: ビルドには $tool が必要です。ZMM の docs/rust-migration.md を参照してください。" >&2; exit 1; }
 done
 java_version="$(java -version 2>&1)"

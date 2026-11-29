@@ -98,18 +98,27 @@ if [ -f "$SHELL_JSON" ] && ! jq -e '(.disabledPlugins // []) | index("omarchy.ba
   mv "$tmp" "$SHELL_JSON"
 fi
 
-# バーの時計を秒まで出す自作版(plugins/synpuls.clock。1 秒ごとに更新)に差し替え、表示形式を秒付きにする
-if [ -f "$SHELL_JSON" ] && jq -e '.. | objects | select(.id? == "omarchy.clock")' "$SHELL_JSON" >/dev/null; then
+# 旧名 synpuls.* の自作 widget id を futaba-soft.* へ移す(2026-11-29 の名義移行前に設定済みの機体向け)
+if [ -f "$SHELL_JSON" ] && jq -e '.. | objects | select(.id? == "synpuls.clock" or .id? == "synpuls.workspaces")' "$SHELL_JSON" >/dev/null; then
   tmp="$(mktemp)"
-  jq '(.. | objects | select(.id? == "omarchy.clock") | .format) = "dddd HH:mm:ss"
-    | (.. | objects | select(.id? == "omarchy.clock") | .id) = "synpuls.clock"
-    | (if .bar.centerAnchor == "omarchy.clock" then .bar.centerAnchor = "synpuls.clock" else . end)' "$SHELL_JSON" >"$tmp"
+  jq '(.. | objects | select(.id? == "synpuls.clock") | .id) = "futaba-soft.clock"
+    | (.. | objects | select(.id? == "synpuls.workspaces") | .id) = "futaba-soft.workspaces"
+    | (if .bar.centerAnchor == "synpuls.clock" then .bar.centerAnchor = "futaba-soft.clock" else . end)' "$SHELL_JSON" >"$tmp"
   mv "$tmp" "$SHELL_JSON"
 fi
 
-# バーのワークスペース表示を 1・2 だけの自作版(plugins/synpuls.workspaces)に差し替える
+# バーの時計を秒まで出す自作版(plugins/futaba-soft.clock。1 秒ごとに更新)に差し替え、表示形式を秒付きにする
+if [ -f "$SHELL_JSON" ] && jq -e '.. | objects | select(.id? == "omarchy.clock")' "$SHELL_JSON" >/dev/null; then
+  tmp="$(mktemp)"
+  jq '(.. | objects | select(.id? == "omarchy.clock") | .format) = "dddd HH:mm:ss"
+    | (.. | objects | select(.id? == "omarchy.clock") | .id) = "futaba-soft.clock"
+    | (if .bar.centerAnchor == "omarchy.clock" then .bar.centerAnchor = "futaba-soft.clock" else . end)' "$SHELL_JSON" >"$tmp"
+  mv "$tmp" "$SHELL_JSON"
+fi
+
+# バーのワークスペース表示を 1・2 だけの自作版(plugins/futaba-soft.workspaces)に差し替える
 if [ -f "$SHELL_JSON" ] && jq -e '.. | objects | select(.id? == "omarchy.workspaces")' "$SHELL_JSON" >/dev/null; then
   tmp="$(mktemp)"
-  jq '(.. | objects | select(.id? == "omarchy.workspaces") | .id) = "synpuls.workspaces"' "$SHELL_JSON" >"$tmp"
+  jq '(.. | objects | select(.id? == "omarchy.workspaces") | .id) = "futaba-soft.workspaces"' "$SHELL_JSON" >"$tmp"
   mv "$tmp" "$SHELL_JSON"
 fi

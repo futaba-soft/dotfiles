@@ -1,7 +1,7 @@
 #!/bin/bash
 
 NVIM_REPO="neovim/neovim"
-USER_REPO="synpuls/nvim-user-v6"
+USER_REPO="futaba-soft/nvim-user-v6"
 
 if ! command -v nvim >/dev/null; then
 	ghq get "git@github.com:${NVIM_REPO}.git"

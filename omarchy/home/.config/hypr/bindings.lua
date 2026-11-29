@@ -30,7 +30,7 @@ o.bind("SUPER + TAB", "Reveal active window on top", hl.dsp.window.bring_to_top(
 o.bind("SUPER + SHIFT + TAB", "Focus on previous window", hl.dsp.window.cycle_next({ next = false }))
 o.bind("SUPER + SHIFT + TAB", "Reveal active window on top", hl.dsp.window.bring_to_top())
 
--- ワークスペースは 1・2 の 2 つだけ(バー表示は omarchy/plugins/synpuls.workspaces)。
+-- ワークスペースは 1・2 の 2 つだけ(バー表示は omarchy/plugins/futaba-soft.workspaces)。
 -- GNOME と同じ Super+PageUp/PageDown で行き来する(xremap が Super+←/→ をここへ寄せる)。
 o.bind("SUPER + Page_Up", "Next workspace", hl.dsp.focus({ workspace = "2" }))
 o.bind("SUPER + Page_Down", "Previous workspace", hl.dsp.focus({ workspace = "1" }))

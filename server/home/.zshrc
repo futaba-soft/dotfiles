@@ -10,7 +10,7 @@ export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 
 # server host の nvim は汎用編集のみ（project LSP/test/build は devcontainer=dcx 側）。
-export SYNPULS_NVIM_PROFILE=host
+export FUTABA_SOFT_NVIM_PROFILE=host
 
 source $HOME/.zplug/init.zsh
 source $HOME/.zshrc.common.zsh

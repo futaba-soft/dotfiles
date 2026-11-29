@@ -6,7 +6,7 @@ set -eu
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 
-USER_REPO="synpuls/nvim-user-v6"
+USER_REPO="futaba-soft/nvim-user-v6"
 USER_REPO_PATH="$HOME/workspace/$USER_REPO"
 
 if [ ! -d "$USER_REPO_PATH" ]; then

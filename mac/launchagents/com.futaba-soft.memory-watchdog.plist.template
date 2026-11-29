@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.synpuls.memory-watchdog</string>
+  <string>com.futaba-soft.memory-watchdog</string>
   <key>ProgramArguments</key>
   <array>
     <string>__HOME__/.local/bin/memory-watchdog</string>

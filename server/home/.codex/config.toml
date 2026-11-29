@@ -33,11 +33,11 @@ args = ["-c", 'exec "$HOME/.local/bin/legacy" mcp']
 [mcp_servers.legacy.env]
 LEGACY_API_URL = "https://legacy.home.synpuls.digital"
 
-[projects."/home/synpuls/workspace/github.com/synpuls/legacy"]
+[projects."/home/synpuls/workspace/github.com/futaba-soft/legacy"]
 trust_level = "trusted"
 
-[projects."/home/synpuls/workspace/github.com/synpuls/dotfiles"]
+[projects."/home/synpuls/workspace/github.com/futaba-soft/dotfiles"]
 trust_level = "trusted"
 
-[projects."/home/synpuls/workspace/github.com/synpuls/day-in-day-out"]
+[projects."/home/synpuls/workspace/github.com/futaba-soft/day-in-day-out"]
 trust_level = "trusted"

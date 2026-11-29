@@ -2,7 +2,8 @@
 set -eu
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-LABEL="com.synpuls.memory-watchdog"
+LABEL="com.futaba-soft.memory-watchdog"
+OLD_LABEL="com.synpuls.memory-watchdog"  # synpuls→futaba-soft 移行前のラベル(2026-11-29)
 TEMPLATE="$SCRIPT_DIR/launchagents/$LABEL.plist.template"
 TARGET_DIR="$HOME/Library/LaunchAgents"
 TARGET="$TARGET_DIR/$LABEL.plist"
@@ -14,6 +15,8 @@ sed "s|__HOME__|$escaped_home|g" "$TEMPLATE" > "$TARGET.tmp"
 plutil -lint "$TARGET.tmp" >/dev/null
 mv -f "$TARGET.tmp" "$TARGET"
 
+launchctl bootout "$DOMAIN/$OLD_LABEL" 2>/dev/null || true
+rm -f "$TARGET_DIR/$OLD_LABEL.plist"
 launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null || true
 launchctl bootstrap "$DOMAIN" "$TARGET"
 launchctl enable "$DOMAIN/$LABEL"

@@ -8,7 +8,8 @@ gui:
       - reverse
     # splitDiff: always
     authorColors:
-      'synpuls': 'red'
+      'futaba-soft': 'red'
+      'synpuls': 'red' # 2026-11 以前の commit の author 名
       '*': 'blue'
   mouseEvents: false
   commitLength:

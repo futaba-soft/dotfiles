@@ -3,7 +3,7 @@
 !.local/
 *.local.*
 
-# SSH 鍵は git 管理しない。config だけ追跡(synpuls block のみ・機密は ~/.ssh/config.local へ)
+# SSH 鍵は git 管理しない。config だけ追跡(github-futaba-soft block のみ・機密は ~/.ssh/config.local へ)
 **/home/.ssh/*
 !**/home/.ssh/config
 

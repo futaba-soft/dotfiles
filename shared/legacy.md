@@ -12,7 +12,7 @@ Rust 導入と Command Line Tools を使う。Linux は Rust とビルドツー�
 依存パッケージとツールチェーンの初回取得にはネットワーク接続が必要。
 
 `shared/legacy-source.env` に Git URL・commit・Rust 版・CLI 版を固定する。
-既定の URL は SSH ホスト名 `github-synpuls` を使う。既存の SSH 設定と鍵で
+既定の URL は SSH ホスト名 `github-futaba-soft` を使う。既存の SSH 設定と鍵で
 対象リポジトリを読めることが前提で、GitHub API の token は不要。
 
 固定コミットは `6927624d87a9a4686de4cab680310bebc2b8d11e`。
@@ -22,7 +22,7 @@ Rust 導入と Command Line Tools を使う。Linux は Rust とビルドツー�
 ## 初回の導入順序
 
 1. dotfiles の `init.sh` → `setup.sh` で Git・Rust・1Password CLI 等と起動用リンクを用意する。
-2. `synpuls/bootstrap` の `install.sh` で SSH 設定・鍵を配置する。
+2. `futaba-soft/bootstrap` の `install.sh` で SSH 設定・鍵を配置する。
 3. dotfiles のディレクトリに戻り、CLI を導入する。
 
 ```sh

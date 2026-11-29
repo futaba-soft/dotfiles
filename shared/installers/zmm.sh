@@ -2,7 +2,7 @@
 # ZMM owns native builds, model validation, versioned installation and rollback.
 # dotfiles supplies dependencies and this entry point; never replace it with an sbt wrapper.
 set -euo pipefail
-repo="${ZMM_REPO:-$HOME/workspace/github.com/synpuls/zmm}"
+repo="${ZMM_REPO:-$HOME/workspace/github.com/futaba-soft/zmm}"
 built=""
 usage() {
   echo "Usage: $0 [--repo ZMM_CHECKOUT] [--from BUILT_DIRECTORY]"
@@ -21,7 +21,7 @@ while [[ $# -gt 0 ]]; do
 done
 [[ -f "$repo/Cargo.toml" && -d "$repo/model" && -x "$repo/bin/build" && -x "$repo/scripts/install-local" ]] || {
   echo "zmm: Rust/Souther 版の checkout が必要です: $repo" >&2
-  echo 'ghq get https://github.com/synpuls/zmm の後、必要なら --repo DIR を指定してください。' >&2
+  echo 'ghq get https://github.com/futaba-soft/zmm の後、必要なら --repo DIR を指定してください。' >&2
   exit 1
 }
 repo="$(cd "$repo" && pwd -P)"

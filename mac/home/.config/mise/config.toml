@@ -3,17 +3,17 @@
 # global はここだけを正本として pin。プロジェクト別は .node-version/.ruby-version/.go-version（idiomatic）で解決。
 # 追加版は `mise install node@X`（インストールのみ）/永続は各 dir で `mise use node@X`。
 [tools]
-node = "26.13.0"
-ruby = "4.0.9"
-go = "1.27.3"
+node = "26.13.1"
+ruby = "4.0.10"
+go = "1.27.4"
 # Node の更新から独立させるため、従来の npm global CLI も mise tool として管理する。
 # claude/codex/pnpm は registry の公式バイナリ、残りは npm backend。
-claude = "2.1.316"
-codex = "0.166.0"
+claude = "2.1.330"
+codex = "0.171.0"
 agy = "1.5.14" # Google AI Pro 用の Antigravity CLI
-pnpm = "12.16.1"
-"npm:appium" = "3.9.0"
-"npm:ccusage" = "20.0.46"
+pnpm = "12.23.0"
+"npm:appium" = "4.0.0"
+"npm:ccusage" = "20.1.0"
 "npm:corepack" = "0.36.0"
 
 [settings]

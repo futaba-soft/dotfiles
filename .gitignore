@@ -17,3 +17,8 @@ mac/home/.config/karabiner/automatic_backups/
 # python
 __pycache__/
 *.pyc
+
+# repo 直下でエージェントが作るローカル生成物(skill の取り込み・対話コンテキストの書き出し)
+/.agents/
+/.dev/
+/skills-lock.json

@@ -9,7 +9,6 @@ gui:
     # splitDiff: always
     authorColors:
       'futaba-soft': 'red'
-      'synpuls': 'red' # 2026-11 以前の commit の author 名
       '*': 'blue'
   mouseEvents: false
   commitLength:

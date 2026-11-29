@@ -17,6 +17,7 @@ mkdir -p "${HOME}/.local/bin"
 # --- mise 本体 → 全ツール（node/nvim/lazygit/... は ~/.config/mise/config.toml + mise.lock で pin） ---
 "${_here}/installers/mise.sh"
 mise install
+bash "${_here}/installers/agy-apparmor.sh"
 
 # --- zplug（zsh プラグインマネージャ） ---
 if [ ! -d "${HOME}/.zplug" ]; then

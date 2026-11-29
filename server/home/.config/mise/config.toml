@@ -13,7 +13,7 @@ rust = "1.100.0"
 # Souther を個人 host で使うための JDK 25 と CLI。project の toolchain は devcontainer 側。
 java = "temurin-25.0.5+8.0.LTS"
 # Unix 向け launcher + uber jar。Windows zip / LSP jar を選ばないよう asset を指定する。
-"github:souther-lang/souther" = { version = "0.4.1", asset_pattern = "souther" }
+"github:souther-lang/souther" = { version = "0.5.0", asset_pattern = "souther" }
 neovim = "0.12.6"
 lazygit = "0.66.3"
 lazydocker = "0.25.2"

@@ -319,53 +319,53 @@ url_api = "https://api.github.com/repos/cli/cli/releases/assets/740719168"
 provenance = "github-attestations"
 
 [[tools."github:souther-lang/souther"]]
-version = "0.4.1"
+version = "0.5.0"
 backend = "github:souther-lang/souther"
 
 [tools."github:souther-lang/souther".options]
 asset_pattern = "souther"
 
 [tools."github:souther-lang/souther"."platforms.linux-arm64"]
-checksum = "sha256:bdfc17b11c2eeecd706a67d1bb7a6ae54fc935052c021f5f690b4fd81ceb5b14"
-url = "https://github.com/souther-lang/souther/releases/download/v0.4.1/souther"
-url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/665085035"
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
 provenance = "github-attestations"
 
 [tools."github:souther-lang/souther"."platforms.linux-arm64-musl"]
-checksum = "sha256:bdfc17b11c2eeecd706a67d1bb7a6ae54fc935052c021f5f690b4fd81ceb5b14"
-url = "https://github.com/souther-lang/souther/releases/download/v0.4.1/souther"
-url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/665085035"
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
 provenance = "github-attestations"
 
 [tools."github:souther-lang/souther"."platforms.linux-x64"]
-checksum = "sha256:bdfc17b11c2eeecd706a67d1bb7a6ae54fc935052c021f5f690b4fd81ceb5b14"
-url = "https://github.com/souther-lang/souther/releases/download/v0.4.1/souther"
-url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/665085035"
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
 provenance = "github-attestations"
 provenance_verified = true
 
 [tools."github:souther-lang/souther"."platforms.linux-x64-musl"]
-checksum = "sha256:bdfc17b11c2eeecd706a67d1bb7a6ae54fc935052c021f5f690b4fd81ceb5b14"
-url = "https://github.com/souther-lang/souther/releases/download/v0.4.1/souther"
-url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/665085035"
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
 provenance = "github-attestations"
 
 [tools."github:souther-lang/souther"."platforms.macos-arm64"]
-checksum = "sha256:bdfc17b11c2eeecd706a67d1bb7a6ae54fc935052c021f5f690b4fd81ceb5b14"
-url = "https://github.com/souther-lang/souther/releases/download/v0.4.1/souther"
-url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/665085035"
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
 provenance = "github-attestations"
 
 [tools."github:souther-lang/souther"."platforms.macos-x64"]
-checksum = "sha256:bdfc17b11c2eeecd706a67d1bb7a6ae54fc935052c021f5f690b4fd81ceb5b14"
-url = "https://github.com/souther-lang/souther/releases/download/v0.4.1/souther"
-url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/665085035"
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
 provenance = "github-attestations"
 
 [tools."github:souther-lang/souther"."platforms.windows-x64"]
-checksum = "sha256:bdfc17b11c2eeecd706a67d1bb7a6ae54fc935052c021f5f690b4fd81ceb5b14"
-url = "https://github.com/souther-lang/souther/releases/download/v0.4.1/souther"
-url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/665085035"
+checksum = "sha256:556cf2848bcc4e8ae545532d85070eb194b073d86a610134eb99c0f7417b9021"
+url = "https://github.com/souther-lang/souther/releases/download/v0.5.0/souther"
+url_api = "https://api.github.com/repos/souther-lang/souther/releases/assets/786766144"
 provenance = "github-attestations"
 
 [[tools.gitleaks]]

@@ -20,7 +20,7 @@ args = ["chrome-devtools-mcp@latest"]
 [servers.legacy]
 command = "/bin/sh"
 args = ["-c", 'exec "$HOME/.local/bin/legacy" mcp']
-env = { LEGACY_API_URL = "https://legacy.home.synpuls.digital" }
+env = { LEGACY_API_URL = "https://legacy.home.futaba-soft.com" }
 
 [servers.playwright]
 command = "npx"

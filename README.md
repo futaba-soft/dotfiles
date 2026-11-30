@@ -225,7 +225,7 @@ python3 lib/link-mcp.py
 
 API tokenだけを `~/.config/todo-manager/token` にowner-only（0600）で配置する。
 秘密はbootstrap/1Passwordで配布し、公開dotfilesやMCP設定には入れない。
-接続先は既定 `https://todo.home.synpuls.digital`。変更は `TODO_URL`、tokenの別パスは `TODO_TOKEN_FILE`。
+接続先は既定 `https://todo.home.futaba-soft.com`。変更は `TODO_URL`、tokenの別パスは `TODO_TOKEN_FILE`。
 MCP起動時にビルド・取得・Google/ChatGPTの認証は行わず、token未設定ならエラーにする。
 任意の作業directoryから `todo list` / `todo add TITLE` / `todo mcp` を利用できる。
 この導入はremote専用。サーバーの収集処理・SQLite・Souther native libraryはkinjito側にある。

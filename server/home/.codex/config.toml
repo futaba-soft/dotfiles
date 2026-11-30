@@ -31,7 +31,7 @@ command = "/bin/sh"
 args = ["-c", 'exec "$HOME/.local/bin/legacy" mcp']
 
 [mcp_servers.legacy.env]
-LEGACY_API_URL = "https://legacy.home.synpuls.digital"
+LEGACY_API_URL = "https://legacy.home.futaba-soft.com"
 
 [projects."/home/synpuls/workspace/github.com/futaba-soft/legacy"]
 trust_level = "trusted"

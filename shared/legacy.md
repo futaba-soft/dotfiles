@@ -80,7 +80,7 @@ codex mcp get legacy
 
 Codex を再起動すると Legacy の MCP ツールを利用できる。
 `mcp.toml` の `[codex]` に登録しており、接続先は
-`https://legacy.home.synpuls.digital`。
+`https://legacy.home.futaba-soft.com`。
 Codex が `~/.local/bin/legacy mcp` を起動し、stdio で通信する。
 Legacy が HTTPS で本番 API に接続するため、手動で MCP プロセスを起動する必要はない。
 Mac と Linux のホームディレクトリの違いは、起動時に `$HOME` を展開して扱う。

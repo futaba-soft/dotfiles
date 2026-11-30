@@ -26,5 +26,5 @@ with tempfile.TemporaryDirectory(prefix='todo client ') as d:
  result=subprocess.run([str(wrapper),'mcp'],cwd=p,env=env,input='message',text=True,capture_output=True)
  import json
  data=json.loads(result.stdout)
- assert result.returncode==7 and data['args']==['--remote','https://todo.home.synpuls.digital','mcp'] and data['input']=='message' and data['cwd']==str(p) and data['token_set']
+ assert result.returncode==7 and data['args']==['--remote','https://todo.home.futaba-soft.com','mcp'] and data['input']=='message' and data['cwd']==str(p) and data['token_set']
 print('PASS atomic client install, failed update preservation, missing/insecure token rejection, remote-only stdio/args/cwd/exit')

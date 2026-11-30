@@ -26,4 +26,4 @@ fi
   echo 'todo: invalid API token.' >&2; exit 1;
 }
 export TODO_TOKEN
-exec "$binary" --remote "${TODO_URL:-https://todo.home.synpuls.digital}" "$@"
+exec "$binary" --remote "${TODO_URL:-https://todo.home.futaba-soft.com}" "$@"

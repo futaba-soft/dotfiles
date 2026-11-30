@@ -33,14 +33,14 @@ args = ["-c", 'exec "$HOME/.local/bin/legacy" mcp']
 [mcp_servers.legacy.env]
 LEGACY_API_URL = "https://legacy.home.futaba-soft.com"
 
-[projects."/home/synpuls/workspace/github.com/futaba-soft/legacy"]
+[projects."/home/futaba-soft/workspace/github.com/futaba-soft/legacy"]
 trust_level = "trusted"
 
-[projects."/home/synpuls/workspace/github.com/futaba-soft/dotfiles"]
+[projects."/home/futaba-soft/workspace/github.com/futaba-soft/dotfiles"]
 trust_level = "trusted"
 
-[projects."/home/synpuls/workspace/github.com/futaba-soft/day-in-day-out"]
+[projects."/home/futaba-soft/workspace/github.com/futaba-soft/day-in-day-out"]
 trust_level = "trusted"
 
-[projects."/home/synpuls/workspace/github.com/futaba-soft/nvim-user-v6"]
+[projects."/home/futaba-soft/workspace/github.com/futaba-soft/nvim-user-v6"]
 trust_level = "trusted"

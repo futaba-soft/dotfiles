@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+set -eu
+"$(cd "$(dirname "$0")/.." && pwd)/lib/preflight.sh" server
 # server プロファイルの system 層 bootstrap（root/OS 依存部分）。
 # 上位 init.sh から genlocal → link の後に呼ばれる。ここでは apt prereq / locale / Docker /
 # docker group / default shell を収束させる。ユーザーツールは setup.sh(install_packages 等)が担当。

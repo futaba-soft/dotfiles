@@ -1,4 +1,6 @@
 #!/bin/bash
+set -eu
+"$(cd "$(dirname "$0")/.." && pwd)/lib/preflight.sh" mac
 
 if [ "$(uname)" != "Darwin" ]; then
   echo "macOSではありません"

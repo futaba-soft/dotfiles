@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import unittest
 
-INSTALLER = Path(__file__).resolve().parents[1] / 'shared/installers/zmm.sh'
+INSTALLER = Path(__file__).resolve().parents[1] / 'integrations/zmm/install.sh'
 
 
 class InstallTest(unittest.TestCase):

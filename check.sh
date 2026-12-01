@@ -30,4 +30,18 @@ fi
 if [ "$status" -eq 0 ]; then
   echo "OK: すべてのマシン($found 台分)が規約を満たしています"
 fi
+if ! python3 -c 'import tomllib' >/dev/null 2>&1; then
+  echo "NG: 検査には Python 3.11 以上が必要です"
+  exit 1
+fi
+python3 "$ROOT_DIR/tests/check_sources.py" || status=1
+python3 "$ROOT_DIR/agents/skills.py" --manifest "$ROOT_DIR/agents/skills.toml" --check || status=1
+python3 "$ROOT_DIR/agents/mcp.py" --manifest "$ROOT_DIR/agents/mcp.toml" --check || status=1
+case "${1:-}" in
+  --test)
+    # Integration checks using external application builds are explicitly opt-in.
+    python3 -m unittest discover -s "$ROOT_DIR/tests" -p 'test_*.py' || status=1 ;;
+  "") ;;
+  *) echo "usage: ./check.sh [--test]" >&2; status=1 ;;
+esac
 exit "$status"

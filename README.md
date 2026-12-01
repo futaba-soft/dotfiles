@@ -4,29 +4,33 @@ Mac / Ubuntu デスクトップ / Omarchy / Linux サーバーの設定を 1 つ
 
 ## 構造
 
-```
+```text
 dotfiles/
-├── init.sh            # ①下ごしらえ(link まで)
-├── setup.sh           # ②本セットアップ
-├── genlocal.sh        # *.local の生成
-├── check.sh           # マシン規約の検査
-├── lib/               # 内部実装
-├── githooks/          # pre-commit(秘密の混入をブロック)
-├── shared/
-│   ├── home/          # 全マシン共通の $HOME ミラー
-│   └── vscode/        # 展開先が特殊なため別枠
-├── mac/
-│   ├── home/          # マシン固有の $HOME ミラー(shared より優先)
-│   └── *.sh           # マシン規約のスクリプト + データ
-├── ubuntu-desktop/
-├── omarchy/
-└── server/
+├── init.sh / setup.sh / check.sh / genlocal.sh
+├── mac/・ubuntu-desktop/・omarchy/・server/
+│   ├── home/          # マシン別の HOME 配置
+│   └── *.sh           # OS・用途別のセットアップ
+├── shared/home/       # 共通設定と .local/bin のコマンド
+├── agents/            # スキル・MCPの宣言、配置、更新
+├── integrations/      # nvim・VS Code・Legacy・Todo・ZMMの導入
+├── lib/               # 構成選択・リンクなどの共通処理
+├── tests/
+└── docs/
 ```
 
-- `$HOME` に link されるのは各層の `home/` の中身だけ。`lib/link.sh` が shared → machine の順に張る(後勝ち)
-- マシンディレクトリは「`home/` を持つトップレベルディレクトリ(shared 以外)」で、
-  `init.sh` `install_packages.sh` `languages.sh` `editor.sh` を実装する(`./check.sh` で検査)
-- マシン判定は `lib/common.sh` のみ。初回の `./init.sh <machine>` が `~/.config/dotfiles/machine` に保存し、以後はそれが正
+`lib/link.sh` は共通設定とマシン別設定を先に合成し、最終的なリンクだけを反映する。
+同じ配置先ではマシン別設定が優先し、同じリンクの再作成はしない。
+Codexの設定はCLIも書き換えるため、`agents/config.py` が初期値の供給と既存リンクの解除を担当する。
+
+初回に選んだ構成を `~/.config/dotfiles/machine` に保存する。MacとOmarchyは自動判定できるが、
+Ubuntuでは用途を選ぶため `./init.sh server` または `./init.sh ubuntu-desktop` と指定する。
+マシン別ディレクトリと非公開の `.local` の置き場所は維持する。
+
+- [構成・設定の管理方針](docs/architecture.md)
+- [既存マシンの移行手順](docs/migration.md) — MCPの管理対象は一度明示して引き継ぐ
+
+旧スクリプト・設定にはファイル単位の互換リンクを残している。新しい編集場所は上記ディレクトリを使う。
+構文・宣言の検査は `./check.sh`、回帰テストを含む検査は `./check.sh --test`。
 
 ## どこに何を書くか
 
@@ -62,13 +66,16 @@ dotfiles/
 - 機微な `.gitconfig.local` / `.ssh` 系は **bootstrap が正**(`install.sh` が既存を退避して `$HOME` へ上書き配置)。
 - 前提: 1Password CLI(`op`)にサインイン済みであること(私鍵取得時に承認が入る)。
 
-→ 新マシンは **① dotfiles(`init.sh` → `setup.sh`) → ② `futaba-soft/bootstrap`(`install.sh`) → ③ dotfilesの`shared/installers/legacy.sh`** の順に実行する。CLIのソース取得はSSH設定後に行う。
+→ 新マシンは **① dotfiles(`init.sh` → `setup.sh`) → ② `futaba-soft/bootstrap`(`install.sh`) → ③ dotfilesの`integrations/legacy/install.sh`** の順に実行する。CLIのソース取得はSSH設定後に行う。
 
 ## セットアップ
 
+MacでCommand Line Toolsが未導入なら、先に `xcode-select --install` を実行して完了を待つ。
+Ubuntuなどで標準のPythonが3.11未満の場合は、エージェント設定を反映する前にPython 3.11以上を用意する。
+
 ```sh
 # Linux のみ
-sudo apt update && sudo apt install -y git curl zsh
+sudo apt update && sudo apt install -y git curl zsh python3
 
 # 初回は HTTPS で clone(SSH 鍵はこの後で用意するため)。SSH 化は鍵設定後に remote を張り替える。
 ghq get https://github.com/futaba-soft/dotfiles
@@ -82,6 +89,7 @@ xremap 用の uinput・pkexec 認証の保持・default shell(zsh)を設定す�
 ubuntu-desktop は初回のみ `./init.sh ubuntu-desktop` で機種を明示し、mozc に `ubuntu-desktop/mozc.txt` を import して再起動。
 
 基本セットアップを実行する。この段階では Legacy の private ソースを取得しない。
+設定のリンクにはPython 3.9以上、スキル・MCPの管理にはPython 3.11以上が必要。パッケージ一覧にもPythonを含めている。
 
 ```sh
 ./setup.sh
@@ -92,11 +100,11 @@ ubuntu-desktop は初回のみ `./init.sh ubuntu-desktop` で機種を明示し�
 その後、dotfiles のディレクトリに戻って CLI を導入する。
 
 ```sh
-./shared/installers/legacy.sh
+./integrations/legacy/install.sh
 legacy --version
 ```
 
-固定ソースの取得条件と現在の検証範囲は [Legacy CLI の導入](shared/legacy.md) を参照する。
+固定ソースの取得条件と現在の検証範囲は [Legacy CLI の導入](integrations/legacy/README.md) を参照する。
 
 ### ZMM（Rust / Souther）
 
@@ -105,7 +113,7 @@ Mac の `brew bundle --global` は Rust、ffmpeg、Java（Souther のビルド�
 ```sh
 ghq get https://github.com/futaba-soft/zmm
 # Souther の native backend は、ZMM の bin/build-model が初回に取得する。
-./shared/installers/zmm.sh
+./integrations/zmm/install.sh
 zmm --version
 ```
 
@@ -114,12 +122,12 @@ zmm --version
 検証済みバイナリから切り替える場合は次のように実行する。この場合 Java / Maven / Rust は不要で、既存の `target/` や `build/` も更新しない。
 
 ```sh
-./shared/installers/zmm.sh --from /path/to/target/release
+./integrations/zmm/install.sh --from /path/to/target/release
 ```
 
 `~/.local/bin/zmm` は `~/.local/lib/zmm/releases/` の実行ファイルを参照する。旧コマンドは `~/.local/lib/zmm/backups/` に保持され、配置先は `ZMM_BIN_DIR` / `ZMM_INSTALL_ROOT` で変更できる。ignore 対象の MP3・キャッシュ・DB・旧 `target/universal/stage/` を削除する処理はない。
 
-server は `./init.sh` の後、**docker group と default shell(zsh)を反映するため一度 logout/login**
+server は `./init.sh server` の後、**docker group と default shell(zsh)を反映するため一度 logout/login**
 してから `./setup.sh` を実行する。
 
 ## Mac の Tailscale
@@ -151,9 +159,9 @@ Tailscale アプリの設定で有効にする。tailnet へのログイン・AC
 devcontainer を前提にした Linux server 用の構成。設計:
 
 - **プロジェクトの言語 toolchain は各 repo の devcontainer が持つ**(ローカルでも CI/クラウドでも同一環境)。
-  host には言語を積まず、**`dcx`(= devcontainer up/exec/shell の薄いラッパ)で container 内実行**する。
+  プロジェクトのビルドにはhostの言語環境を使わず、**`dcx`(= devcontainer up/exec/shell の薄いラッパ)で container 内実行**する。
   例: `dcx up` → `dcx -- <test コマンド>` / `dcx shell`。devcontainer が無い repo では `dcx` は exit 2。
-- **host は Node の control-plane のみ**(`@devcontainers/cli` / npx / mcp 用)。`server/languages.sh` は Node だけ。
+- **host の Node はCLIやMCPの実行用**。`server/languages.sh` はdevcontainer CLIを導入する。個人用のGo・Rust・Souther等はmiseで管理する。
 - **host の nvim は汎用編集のみ**。project の LSP/formatter/test/build は container 側(= `dcx`)。
   そのため `FUTABA_SOFT_NVIM_PROFILE=host` を export する(設定側でこの値を見て Mason 自動導入等を抑止する想定)。
 - ツール(node/neovim/herdr/lazygit/lazydocker/delta/ghq/starship)は **mise** が管理する。
@@ -167,14 +175,15 @@ devcontainer を前提にした Linux server 用の構成。設計:
 
 [cosense-cli](https://github.com/helpfeel/cosense-cli) は、server の
 `server/home/.config/mise/config.toml` と `mise.lock` でバージョンを固定する。
-付属の `cosense` skill は `skills.toml` で宣言し、`lib/link-skills.py` で
+付属の `cosense` skill は `agents/skills.toml` で宣言し、`agents/skills.py` で
 Codex と個人 Claude に配布する。`./setup.sh` で両方が導入される。
 
 既存の server 環境に反映する場合:
 
 ```sh
 mise install -C "$HOME" npm:@helpfeel/cosense-cli
-python3 lib/link-skills.py
+python3 agents/skills.py update --missing
+python3 agents/skills.py apply
 cosense --help
 ```
 
@@ -205,22 +214,22 @@ Omarchy は「ドライバ等が整った Arch」として使い、見た目と�
 ## メモ
 
 - nvim 設定は別リポジトリ([nvim-user-v6](https://github.com/futaba-soft/nvim-user-v6))。
-  server は nvim 本体を **mise** で、設定を `server/editor.sh` が **commit 固定**で取得する(他マシンは `lib/nvim.sh`)。
+  server は nvim 本体を **mise** で、設定を `server/editor.sh` が **commit 固定**で取得する(他マシンは `integrations/nvim/install.sh`)。
 - フォントはコミットせず `ubuntu-desktop/fonts.sh` が Release から取得する
-- vscode の拡張一覧はマニフェスト。現状で固定し直すには `shared/vscode/install.sh --freeze`
+- vscode の拡張一覧はマニフェスト。現状で固定し直すには `integrations/vscode/install.sh --freeze`
 
 ## Todo Manager CLI / MCP
 
-`todo` はkinjitoの共有DBへ接続するCLI。CodexとClaude Codeには `mcp.toml` の `[all]` から登録する。
-`setup.sh` はwrapperへのリンクとMCP登録を行う。privateソースの取得・ビルドは明示的に行う。
+`todo` はkinjitoの共有DBへ接続するCLI。CodexとClaude Codeには `agents/mcp.toml` の `[all]` から登録する。
+`init.sh` はコマンドへのリンクを配置し、`setup.sh` はMCPを登録する。既存登録は移行手順で管理対象を引き継ぐ。privateソースの取得・ビルドは明示的に行う。
 
 ```sh
-shared/installers/todo.sh --repo /path/to/todo_manager
+integrations/todo/install.sh --repo /path/to/todo_manager
 # 同じOS/architectureでビルド済みなら、ビルド不要
-shared/installers/todo.sh --repo /path/to/todo_manager --from /path/to/build/todo
-python3 shared/installers/todo-auth.py
+integrations/todo/install.sh --repo /path/to/todo_manager --from /path/to/build/todo
+python3 integrations/todo/auth.py
 lib/link-bin.sh
-python3 lib/link-mcp.py
+python3 agents/mcp.py
 ```
 
 API tokenだけを `~/.config/todo-manager/token` にowner-only（0600）で配置する。
@@ -232,6 +241,6 @@ MCP起動時にビルド・取得・Google/ChatGPTの認証は行わず、token�
 更新も同じinstallerを実行し、旧clientは `~/.local/opt/todo-manager/releases/` に保持する。
 
 Todo用のtoken取得先は `op://Personal/todo-manager-client/credential`。
-`shared/installers/todo-auth.py` は明示実行時だけ1Passwordから読み、XDGのtokenファイルを0600で原子的に置き換える。
+`integrations/todo/auth.py` は明示実行時だけ1Passwordから読み、XDGのtokenファイルを0600で原子的に置き換える。
 `--reference` で別の保護項目を指定できる。取得失敗や不正な値の場合は既存tokenを維持する。
 Google/SIWCのrefresh tokenはクライアントへ配らず、kinjitoだけで更新する。

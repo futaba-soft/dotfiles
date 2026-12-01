@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory(prefix='todo auth ') as directory:
     op.chmod(0o755)
     env = dict(os.environ, PATH=str(tools) + os.pathsep + os.environ['PATH'],
                XDG_CONFIG_HOME=str(base / 'config'), OP_FAIL='0', OP_TEST_VALUE='test-only-' * 5)
-    args = ['python3', str(root / 'shared/installers/todo-auth.py')]
+    args = ['python3', str(root / 'integrations/todo/auth.py')]
     result = subprocess.run(args, env=env, text=True, capture_output=True)
     assert result.returncode == 0 and env['OP_TEST_VALUE'] not in result.stdout + result.stderr
     target = base / 'config/todo-manager/token'

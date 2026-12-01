@@ -11,6 +11,7 @@ if [ ! -d "$ROOT_DIR/$MACHINE/home" ]; then
   echo "不明なマシンです: $MACHINE" >&2
   exit 1
 fi
+"$ROOT_DIR/lib/preflight.sh" "$MACHINE"
 save_machine "$MACHINE"
 echo "マシンプロファイル: $MACHINE"
 
@@ -21,6 +22,7 @@ git -C "$repo_root" config core.hooksPath "$ROOT_DIR/githooks"
 
 # machine init より先に link しておくと、init が systemd unit 等の link 済み設定を参照できる
 "$ROOT_DIR/lib/link.sh" "$MACHINE"
+python3 "$ROOT_DIR/agents/config.py" "$MACHINE"
 
 "$ROOT_DIR/$MACHINE/init.sh"
 

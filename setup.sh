@@ -12,22 +12,24 @@ export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
 source "$ROOT_DIR/lib/common.sh"
 
 MACHINE="$(resolve_machine)"
+"$ROOT_DIR/lib/preflight.sh" "$MACHINE"
 echo "マシンプロファイル: $MACHINE"
 
 for step in install_packages languages editor; do
   "$ROOT_DIR/$MACHINE/$step.sh"
 done
 
-# 別リポジトリ管理の実行可能ファイルを ~/.local/bin へ link
-"$ROOT_DIR/lib/link-bin.sh"
-
-# エージェント skill / MCP を各ツールへ配線（skills.toml / mcp.toml 駆動）
-if command -v python3 >/dev/null; then
-  # 失敗があっても MCP 配線は続ける（失敗内容は link-skills のログに出る）
-  python3 "$ROOT_DIR/lib/link-skills.py" || echo "skill 配線に失敗があります(上のログ参照)"
-  python3 "$ROOT_DIR/lib/link-mcp.py"
-else
-  echo "python3 が無いため skill/MCP 配線をスキップ"
+# Agent manifests use tomllib. Check after package installation, before applying.
+python3 -c 'import tomllib' || { echo "agent 設定には Python 3.11 以上が必要です" >&2; exit 1; }
+status=0
+"$ROOT_DIR/lib/link.sh" "$MACHINE" || status=1
+python3 "$ROOT_DIR/agents/config.py" "$MACHINE" || status=1
+# Initial setup downloads missing repositories; existing versions are not updated.
+python3 "$ROOT_DIR/agents/skills.py" update --missing || status=1
+python3 "$ROOT_DIR/agents/skills.py" apply || status=1
+python3 "$ROOT_DIR/agents/mcp.py" || status=1
+if [ "$status" -ne 0 ]; then
+  echo "基本セットアップに失敗した項目があります。上のログを確認して再実行してください。" >&2
+  exit "$status"
 fi
-
-echo "基本セットアップが完了しました。Legacy CLI は bootstrap の SSH 設定後に ./shared/installers/legacy.sh で導入できます。"
+echo "基本セットアップが完了しました。Legacy CLI は bootstrap の SSH 設定後に ./integrations/legacy/install.sh で導入できます。"

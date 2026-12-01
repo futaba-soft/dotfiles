@@ -5,10 +5,10 @@ import subprocess
 import tempfile
 root=Path(__file__).resolve().parents[1]
 repo=Path(os.environ.get('TODO_TEST_REPO', root.parent/'todo_manager'))
-wrapper=root/'shared/bin/todo'
+wrapper=root/'shared/home/.local/bin/todo'
 with tempfile.TemporaryDirectory(prefix='todo client ') as d:
  p=Path(d).resolve(); prefix=p/'client'; env=dict(os.environ, HOME=str(p), XDG_CONFIG_HOME=str(p/'config'))
- if (repo/'build/todo').is_file():
+ if os.environ.get('TODO_TEST_REPO') and (repo/'build/todo').is_file():
   result=subprocess.run([str(repo/'scripts/install-client'),'--from',str(repo/'build/todo'),'--prefix',str(prefix)],env=env,capture_output=True)
   assert result.returncode==0, result.stderr
   old=(prefix/'bin/todo').resolve()
@@ -27,4 +27,4 @@ with tempfile.TemporaryDirectory(prefix='todo client ') as d:
  import json
  data=json.loads(result.stdout)
  assert result.returncode==7 and data['args']==['--remote','https://todo.home.futaba-soft.com','mcp'] and data['input']=='message' and data['cwd']==str(p) and data['token_set']
-print('PASS atomic client install, failed update preservation, missing/insecure token rejection, remote-only stdio/args/cwd/exit')
+print('PASS Todo wrapper: token checks and remote-only stdio/args/cwd/exit (real installer requires TODO_TEST_REPO)')

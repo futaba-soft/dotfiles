@@ -22,3 +22,8 @@ __pycache__/
 /.agents/
 /.dev/
 /skills-lock.json
+
+# These are maintained sources, even when a global ignore rule matches "todo".
+!/integrations/todo/
+!/integrations/todo/**
+!/shared/home/.local/bin/todo

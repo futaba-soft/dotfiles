@@ -16,10 +16,10 @@ class InstallerTest(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.base = Path(self.tmp.name)
         self.root = self.base / 'dotfiles'
-        (self.root / 'shared/installers').mkdir(parents=True)
-        shutil.copy2(ROOT / 'shared/installers/legacy.sh', self.root / 'shared/installers/legacy.sh')
-        self.pin = self.root / 'shared/legacy-source.env'
-        shutil.copy2(ROOT / 'shared/legacy-source.env', self.pin)
+        (self.root / 'integrations/legacy').mkdir(parents=True)
+        shutil.copy2(ROOT / 'integrations/legacy/install.sh', self.root / 'integrations/legacy/install.sh')
+        self.pin = self.root / 'integrations/legacy/source.env'
+        shutil.copy2(ROOT / 'integrations/legacy/source.env', self.pin)
         self.prefix = self.base / 'installed'
         self.bin = self.base / 'commands'
         self.bin.mkdir()
@@ -55,7 +55,7 @@ binary.chmod(0o755)
         path.chmod(0o755)
 
     def install(self):
-        return subprocess.run(['bash', str(self.root / 'shared/installers/legacy.sh'),
+        return subprocess.run(['bash', str(self.root / 'integrations/legacy/install.sh'),
                                '--prefix', str(self.prefix), '--source', 'file:///reviewed-source'],
                               env=self.env, cwd=self.base, capture_output=True, text=True, timeout=15)
 
@@ -130,25 +130,25 @@ binary.chmod(0o755)
 
     def test_basic_setup_does_not_require_private_source_or_build(self):
         root = self.base / 'setup'
-        for directory in ['lib', 'shared/installers', 'server']:
+        for directory in ['lib', 'agents', 'integrations/legacy', 'server']:
             (root / directory).mkdir(parents=True)
         shutil.copy2(ROOT / 'setup.sh', root / 'setup.sh')
         (root / 'lib/common.sh').write_text('resolve_machine() { echo server; }\n')
-        installer = root / 'shared/installers/legacy.sh'
+        installer = root / 'integrations/legacy/install.sh'
         installer.write_text('#!/bin/bash\nprintf "unexpected CLI install" >> "$SETUP_LOG"\nexit 97\n')
         installer.chmod(0o755)
         log = self.base / 'setup-steps'
         self.env['SETUP_LOG'] = str(log)
-        for name in ['server/install_packages.sh', 'server/languages.sh', 'server/editor.sh', 'lib/link-bin.sh']:
+        for name in ['server/install_packages.sh', 'server/languages.sh', 'server/editor.sh', 'lib/link.sh', 'lib/preflight.sh']:
             stub = root / name
             stub.write_text('#!/bin/bash\nprintf "%s\\n" "$0" >> "$SETUP_LOG"\n')
             stub.chmod(0o755)
-        for name in ['link-skills.py', 'link-mcp.py']:
-            (root / 'lib' / name).write_text('import os\nwith open(os.environ["SETUP_LOG"], "a") as log: log.write(__file__ + "\\n")\n')
+        for name in ['skills.py', 'mcp.py', 'config.py']:
+            (root / 'agents' / name).write_text('import os\nwith open(os.environ["SETUP_LOG"], "a") as log: log.write(__file__ + "\\n")\n')
         result = subprocess.run(['bash', str(root / 'setup.sh')], env=self.env,
                                 text=True, capture_output=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stderr)
-        for name in ['install_packages.sh', 'languages.sh', 'editor.sh', 'link-bin.sh', 'link-skills.py', 'link-mcp.py']:
+        for name in ['install_packages.sh', 'languages.sh', 'editor.sh', 'link.sh', 'skills.py', 'mcp.py', 'config.py']:
             self.assertIn(name, log.read_text())
         self.assertNotIn('unexpected CLI install', log.read_text())
         self.assertFalse(self.log.exists())

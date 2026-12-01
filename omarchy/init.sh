@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+set -eu
+"$(cd "$(dirname "$0")/.." && pwd)/lib/preflight.sh" omarchy
 # omarchy プロファイルの system 層 bootstrap（root/OS 依存部分）。
 # 上位 init.sh から genlocal → link の後に呼ばれる。pacman/AUR パッケージ / xremap 用 uinput /
 # default shell を収束させる。ユーザー層は setup.sh(install_packages 等)が担当。

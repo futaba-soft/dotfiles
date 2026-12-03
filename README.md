@@ -66,6 +66,10 @@ Ubuntuでは用途を選ぶため `./init.sh server` または `./init.sh ubuntu
 - 機微な `.gitconfig.local` / `.ssh` 系は **bootstrap が正**(`install.sh` が既存を退避して `$HOME` へ上書き配置)。
 - 前提: 1Password CLI(`op`)にサインイン済みであること(私鍵取得時に承認が入る)。
 
+Mac・omarchy・serverのSSHクライアントはAES-256-GCMを優先し、AES-128を候補から外す。
+互換性のため、ChaCha20-Poly1305（256ビット鍵）とAES-256-CTRも許可する。
+公開鍵認証の署名方式と鍵交換方式は、この暗号設定とは別に接続先と合意する。
+
 → 新マシンは **① dotfiles(`init.sh` → `setup.sh`) → ② `futaba-soft/bootstrap`(`install.sh`) → ③ dotfilesの`integrations/legacy/install.sh`** の順に実行する。CLIのソース取得はSSH設定後に行う。
 
 ## セットアップ

@@ -20,6 +20,9 @@ class InstallerTest(unittest.TestCase):
         shutil.copy2(ROOT / 'integrations/legacy/install.sh', self.root / 'integrations/legacy/install.sh')
         self.pin = self.root / 'integrations/legacy/source.env'
         shutil.copy2(ROOT / 'integrations/legacy/source.env', self.pin)
+        self.revision = next(line.split('=', 1)[1] for line in self.pin.read_text().splitlines()
+                             if line.startswith('LEGACY_GIT_REV='))
+        self.assertRegex(self.revision, r'^[0-9a-f]{40}$')
         self.prefix = self.base / 'installed'
         self.bin = self.base / 'commands'
         self.bin.mkdir()
@@ -65,8 +68,8 @@ binary.chmod(0o755)
         return (self.prefix / 'bin/legacy').resolve()
 
     def change_revision(self):
-        old = '4809af447ba4d96a21142d4a6c60de272fb34e4b'
-        self.pin.write_text(self.pin.read_text().replace(old, 'a' * 40))
+        replacement = 'b' * 40 if self.revision == 'a' * 40 else 'a' * 40
+        self.pin.write_text(self.pin.read_text().replace(self.revision, replacement))
 
     def test_builds_locked_revision_outside_callers_directory(self):
         binary = self.success()
@@ -74,7 +77,7 @@ binary.chmod(0o755)
         build = records[-1]
         args = build['args']
         self.assertEqual(args[:2], ['run', '1.99.1'])
-        self.assertEqual(args[args.index('--rev') + 1], '4809af447ba4d96a21142d4a6c60de272fb34e4b')
+        self.assertEqual(args[args.index('--rev') + 1], self.revision)
         self.assertEqual(args[args.index('--git') + 1], 'file:///reviewed-source')
         self.assertEqual(build['git_cli'], 'true')
         self.assertNotEqual(Path(build['cwd']), self.base)
@@ -117,7 +120,7 @@ binary.chmod(0o755)
         self.assertIn(['toolchain', 'install', '1.99.1', '--profile', 'minimal'], records)
 
     def test_invalid_pin_fails_before_fetch(self):
-        self.pin.write_text(self.pin.read_text().replace('4809af447ba4d96a21142d4a6c60de272fb34e4b', 'main'))
+        self.pin.write_text(self.pin.read_text().replace(self.revision, 'main'))
         self.assertNotEqual(self.install().returncode, 0)
         self.assertFalse(self.log.exists())
 
